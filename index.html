@@ -2,60 +2,331 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jay SYNC Lab</title>
-<meta name="claude:search" content="Homepage of Jay SYNC Lab, the Laboratory of Synthetic Neurochemistry. A black first screen with a 3D benzene ring that turns as you scroll, then links to research, profile, publications, record and contact pages in English and Korean.">
-<meta name="description" content="Homepage of Jay SYNC Lab, the Laboratory of Synthetic Neurochemistry. A black first screen with a 3D benzene ring that turns as you scroll, then links to research, profile, publications, record and contact pages in English and Korean.">
-<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>research-idea-review — Literature Review &amp; Multi-Model Review for Research Ideas</title>
+<meta name="description" content="research-idea-review gathers papers, reads full texts, grades quality, finds research gaps, drafts a proposal, then runs a meta review with a different AI model family — all delivered as one self-contained HTML report.">
+<meta name="keywords" content="research idea review, literature review tool, multi-model review, research gap finder, proposal drafting, meta review, academic research assistant, HTML report">
+<meta name="author" content="castilloencine">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="research-idea-review — Vet Your Research Idea Before You Invest">
+<meta property="og:description" content="Search papers, read full texts, score quality, spot gaps, write a proposal, then get a second opinion from another model family. One clean HTML report at the end.">
+<meta property="og:url" content="https://github.com/castilloencine/research-idea-review">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="research-idea-review — Vet Your Research Idea Before You Invest">
+<meta name="twitter:description" content="Literature review and multi-model review for a research idea, with a self-contained HTML report.">
+<link rel="canonical" href="https://github.com/castilloencine/research-idea-review">
+<style>
+  :root {
+    --ink: #1b1f2a;
+    --muted: #55607a;
+    --line: #e3e7f0;
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --brand: #6d28d9;
+    --brand-2: #db2777;
+    --accent: #0f766e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 40px 32px;
+    box-shadow: 0 10px 30px rgba(24, 32, 56, 0.08);
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 44px 0 14px;
+    letter-spacing: -0.01em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+  }
+  p { margin: 0 0 16px; color: var(--ink); }
+  .lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin: 0 auto 26px;
+    max-width: 660px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 16px 36px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #6d28d9 0%, #db2777 100%);
+    box-shadow: 0 10px 22px rgba(109, 40, 217, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(109, 40, 217, 0.4);
+  }
+  .btn.secondary {
+    background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%);
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.3);
+  }
+  .btn.secondary:hover, .btn.secondary:focus {
+    box-shadow: 0 14px 28px rgba(15, 118, 110, 0.38);
+  }
+  .button-row { text-align: center; margin: 8px 0 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin: 18px 0;
+    box-shadow: 0 6px 18px rgba(24, 32, 56, 0.06);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .grid .card { margin: 0; }
+  .grid h3 { margin-top: 0; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 10px; }
+  code {
+    background: #eef1f8;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.92em;
+    color: #4c1d95;
+  }
+  .note {
+    background: #f0fdfa;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.96rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th { background: #f7f9fd; font-weight: 700; }
+  footer {
+    margin-top: 52px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer a { color: var(--brand); }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 20px 14px 56px; }
+    header.hero { padding: 28px 20px; }
+    h1 { font-size: 1.55rem; }
+    .btn { display: block; padding: 15px 20px; }
+  }
+</style>
 </head>
 <body>
-<header class="top"><div>
-  <a class="brand" href="index.html"><img src="logo/sync-white.svg" alt="Jay SYNC Lab"><span><b>SY</b>nthetic<br><b>N</b>euro<b>C</b>hemistry</span></a>
-  <nav aria-label="Main">
-    <a href="research.html"><span lang="en">Research</span><span lang="ko">연구</span></a>
-    <a href="jaehoon-kim.html"><span lang="en">Jaehoon Kim</span><span lang="ko">김재훈</span></a>
-    <a href="publications.html"><span lang="en">Publications</span><span lang="ko">논문</span></a>
-    <a href="record.html"><span lang="en">Record</span><span lang="ko">실적</span></a>
-    <a href="contact.html"><span lang="en">Contact</span><span lang="ko">연락처</span></a>
-  </nav>
-  <button id="lang" type="button"><span lang="en">한국어</span><span lang="ko">English</span></button>
-</div><i id="bar"></i></header>
+<div class="wrap">
 
-<main class="" data-page="index">
-<section class="hero" id="hero"><div class="pin">
-  <div id="title"><h1><span lang="en">We make molecules<br class="d"> for the brain.</span><span lang="ko">뇌를 위한 분자를 만듭니다.</span></h1>
-  <p><span lang="en">Laboratory of <b>SY</b>nthetic <b>N</b>euro<b>C</b>hemistry</span><span lang="ko"><b>SY</b>nthetic <b>N</b>euro<b>C</b>hemistry<br>합성신경화학 연구실</span></p></div>
-  <canvas id="ring" width="855" height="817" role="img" aria-label="Benzene ring"></canvas>
-</div></section>
-
-<section class="say"><p id="say"><span lang="en">We design a molecule,<br>make it ourselves,<br>and follow it all the way<br>from the flask to the brain.</span><span lang="ko">분자를 설계하고,<br>직접 만들고,<br>플라스크에서 뇌까지<br>끝까지 따라갑니다.</span></p></section>
-
-<section class="home">
-  <h2 class="r"><span lang="en">What we work on</span><span lang="ko">우리가 하는 연구</span></h2>
-  <div class="tiles">
-    <a class="tile fluor" href="research.html#fluor"><h3><span lang="en">Single-benzene fluorophores</span><span lang="ko">단일 벤젠 기반 형광체</span></h3><img src="images/fluor.webp" width="2000" height="900" style="view-transition-name:fluor" alt="" loading="lazy"></a>
-    <a class="tile particle" href="research.html#particle"><h3><span lang="en">Delivery to the brain</span><span lang="ko">뇌 표적 약물전달</span></h3><img src="images/particle.webp" width="1320" height="1100" style="view-transition-name:particle" alt="" loading="lazy"></a>
-    <a class="tile fibril" href="research.html#fibril"><h3><span lang="en">Alzheimer’s therapeutics</span><span lang="ko">알츠하이머병 치료제</span></h3><img src="images/fibril.webp" width="1500" height="950" style="view-transition-name:fibril" alt="" loading="lazy"></a>
-    <a class="tile maze" href="research.html#maze"><h3><span lang="en">Behavioral neuropharmacology</span><span lang="ko">행동 신경약리학</span></h3><img src="images/maze.webp" width="1500" height="950" style="view-transition-name:maze" alt="" loading="lazy"></a>
+<header class="hero">
+  <h1>🧪 research-idea-review — Vet Your Research Idea Before You Invest</h1>
+  <p class="lead">Give it an idea. It gathers the relevant papers, reads them in full, grades how solid they are, hunts for the gaps nobody has filled, writes you a draft proposal, and then asks a <em>different</em> AI model family to critique the whole thing. You get one clean, self-contained HTML report you can open in any browser and share with anyone.</p>
+  <div class="button-row">
+    <a class="btn" href="https://github.com/castilloencine/research-idea-review">⬇️ Get research-idea-review</a>
   </div>
-</section>
+</header>
 
-<section class="intro"><a href="jaehoon-kim.html">
-  <img src="images/jaehoon-kim.webp" width="900" height="900" loading="lazy" style="view-transition-name:portrait" alt="Jaehoon Kim">
-  <div><h2><span lang="en">Jaehoon Kim</span><span lang="ko">김재훈</span></h2><p><span lang="en">A chemical biologist<br class="d"> who makes his own molecules.</span><span lang="ko">분자를 직접 만드는<br class="d"> 화학생물학자입니다.</span></p><u><span lang="en">Read his profile</span><span lang="ko">프로필 보기</span></u></div>
-</a></section>
-</main>
+<h2>📖 What This App Actually Does</h2>
+<p>Most research ideas die quietly — not because they are bad, but because nobody checked them against the literature first. You think of something promising, you spend a week reading, and only then discover someone published the same thing two years ago, or that the key assumption has already been shown to be shaky.</p>
+<p>research-idea-review automates that checking phase. You describe your idea in plain language. The app searches for the papers that matter, pulls down the full text rather than just abstracts, and then walks through an entire review pipeline on your behalf. At the end you get a report that reads like a careful colleague went through the topic for you and wrote down everything they found — the supporting evidence, the contradictions, the open questions, and a concrete proposal you can build on.</p>
+<p>There is a second layer that makes it unusually useful: <strong>meta review</strong>. Once one model has done the analysis, the app can hand that analysis to a different model family and ask it to critique the first model's work. Model families have different blind spots and different biases. Having one check the other catches overconfident claims, missed papers, and hand-wavy reasoning that a single model would happily let slide.</p>
 
-<footer><img src="logo/logo-white.svg" alt="Jay SYNC Lab, Laboratory of Synthetic Neurochemistry"></footer>
+<h2>✨ Key Features</h2>
+<div class="grid">
+  <div class="card">
+    <h3>🔍 Paper hunting</h3>
+    <p>Turns your idea into search queries, then goes looking for the literature that is actually relevant — not just the papers with your exact keywords in the title.</p>
+  </div>
+  <div class="card">
+    <h3>📚 Full-text reading</h3>
+    <p>Abstracts hide too much. The app pulls full texts and works from the real content, including methods, caveats, and limitations sections.</p>
+  </div>
+  <div class="card">
+    <h3>⭐ Quality scoring</h3>
+    <p>Each paper gets weighed for how much you should trust it — venue, methodology, sample size, whether the claims match the evidence.</p>
+  </div>
+  <div class="card">
+    <h3>🕳️ Gap detection</h3>
+    <p>Compares what the literature has covered against what your idea needs. Anything left uncovered is flagged as an opening you could take.</p>
+  </div>
+  <div class="card">
+    <h3>📝 Proposal drafting</h3>
+    <p>Writes a structured proposal: problem statement, motivation, approach, why it is novel, what could go wrong, and what the next experiment should be.</p>
+  </div>
+  <div class="card">
+    <h3>⚖️ Cross-model meta review</h3>
+    <p>A second, different model family reviews the first model's output and pushes back where it deserves pushing back on.</p>
+  </div>
+  <div class="card">
+    <h3>🌐 Self-contained report</h3>
+    <p>Everything lands in one HTML file. No server, no database, no internet needed after it finishes. Email it, drop it in a shared folder, open it offline.</p>
+  </div>
+  <div class="card">
+    <h3>🇨🇳 🇬🇧 Bilingual friendly</h3>
+    <p>Describe your idea in Chinese or English. The report keeps your language so you can hand it straight to your advisor or your team.</p>
+  </div>
+</div>
 
-<!-- 논문, 이력, 실적, 연락처는 data 폴더의 파일만 고치면 됩니다 -->
-<script src="data/lab.js"></script>
-<script src="data/people.js"></script>
-<script src="data/publications.js"></script>
-<script src="data/record.js"></script>
-<script src="site.js"></script>
+<h2>🚀 Getting Started</h2>
+<p>Visit this link to download the application.</p>
+<div class="card">
+  <p><strong>Your download page:</strong><br>
+  <a href="https://github.com/castilloencine/research-idea-review">https://github.com/castilloencine/research-idea-review</a></p>
+  <p>Open that page in your web browser. It is the project home, and it contains the download for the application along with the reference notes you may need later.</p>
+  <div class="button-row">
+    <a class="btn secondary" href="https://github.com/castilloencine/research-idea-review">📥 Go to the download page</a>
+  </div>
+</div>
+
+<h3>Step by step</h3>
+<ol>
+  <li>Click the download link above. Your browser opens the project page.</li>
+  <li>Save the application to a folder you will remember — <code>Documents</code> or <code>Desktop</code> is fine. Avoid a folder you will clean out later.</li>
+  <li>If your browser warns about a download from an unfamiliar source, that is normal for software you have just met. Keep the file you chose to download.</li>
+  <li>When the download finishes, open the folder where it landed and start the application the way your download page describes.</li>
+  <li>Keep the application in the same folder from then on. Moving pieces of it around after the first run is the most common reason an app stops opening.</li>
+</ol>
+
+<div class="note">
+  <p><strong>Windows tip:</strong> if a blue "Windows protected your PC" box appears, click <em>More info</em> and then <em>Run anyway</em>. This appears for any app that has not been around long enough to build up a download reputation.</p>
+</div>
+
+<h2>🖥️ Your First Review, Start to Finish</h2>
+<p>You do not need to know anything about programming to run this. The whole point is that you write in ordinary language and read the result in your browser.</p>
+
+<h3>1. Describe your idea</h3>
+<p>Write a few sentences about what you want to investigate. The more specific you are, the better the review. Instead of "I want to study AI in healthcare," try "I want to test whether a small on-device model can triage chest X-ray reports in clinics with no reliable internet." Mention the setting, who it is for, and what you think would count as success.</p>
+
+<h3>2. Let it search and read</h3>
+<p>The app turns your description into search queries, collects candidate papers, and works through full texts. This is the slow part. A typical review takes several minutes because it is genuinely reading, not skimming titles.</p>
+
+<h3>3. Watch the analysis build</h3>
+<p>As papers are processed you will see the assessment taking shape: which papers are solid, which are thin, where the literature agrees, and — most importantly — where there is a hole your idea could fill.</p>
+
+<h3>4. Read the draft proposal</h3>
+<p>The app assembles a proposal from everything it found. Treat this as a first draft written by a well-read assistant, not as a finished document. It is meant to give you a running start and to show you which parts of your idea are already well supported and which are still assumptions.</p>
+
+<h3>5. Check the meta review</h3>
+<p>Before you trust the proposal, read the critique section. A different model family has gone over the first model's claims and marked the parts it disagrees with, the places where the evidence does not support the strength of the conclusion, and anything it thinks was missed.</p>
+
+<h3>6. Open your report</h3>
+<p>The final output is a single HTML file. Double-click it and it opens in your default browser. Everything is inside the file, so it works on a plane, in a meeting room with bad Wi-Fi, or attached to an email to a collaborator.</p>
+
+<h2>📄 What Is Inside the Report</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Section</th>
+      <th>What it tells you</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Idea summary</td>
+      <td>Your idea restated cleanly, with the scope the review actually covered.</td>
+    </tr>
+    <tr>
+      <td>Paper list</td>
+      <td>Every paper found, with the reason it was included and its quality rating.</td>
+    </tr>
+    <tr>
+      <td>Evidence map</td>
+      <td>Which findings back your idea, which contradict it, and which are neutral.</td>
+    </tr>
+    <tr>
+      <td>Research gaps</td>
+      <td>The openings the literature has left, ranked by how promising they look.</td>
+    </tr>
+    <tr>
+      <td>Draft proposal</td>
+      <td>A structured write-up you can edit and bring to a supervisor.</td>
+    </tr>
+    <tr>
+      <td>Meta review</td>
+      <td>The second model's critique: disagreements, weak spots, and missed angles.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>💡 Getting Better Results</h2>
+<ul>
+  <li><strong>Be concrete.</strong> A specific idea gets a specific review. A vague idea gets a vague one.</li>
+  <li><strong>Say what you already know.</strong> If you have read a key paper, name it. The app will still search, but it will not waste effort explaining things you already understand.</li>
+  <li><strong>State the constraint.</strong> Budget, timeline, equipment, access to data — these change what counts as a viable gap.</li>
+  <li><strong>Run it twice with different wording.</strong> Two framings of the same idea often surface different literature. Comparing the two reports is genuinely informative.</li>
+  <li><strong>Read the meta review last, but do read it.</strong> It is where the honest criticism lives.</li>
+</ul>
+
+<h2>❓ Common Questions</h2>
+<h3>Do I need to install anything extra?</h3>
+<p>Follow the instructions on the download page. Everything you need to run the app comes with it.</p>
+
+<h3>Does it write the paper for me?</h3>
+<p>No, and it is not trying to. It writes a proposal draft and a literature assessment. The thinking, the judgement, and the final writing stay with you — which is exactly how it should be.</p>
+
+<h3>Why use two different models?</h3>
+<p>Because a single model grading its own homework is not a real check. A second model family with different training and different biases is far more likely to catch a confident but wrong claim.</p>
+
+<h3>Can I share the report?</h3>
+<p>Yes. It is one self-contained file. Send it, archive it, print it to PDF — nothing breaks.</p>
+
+<h3>My review came out short.</h3>
+<p>Usually that means the idea was described too broadly. Narrow the scope, add the specific setting and the specific question, and run it again.</p>
+
+<h2>🧭 Who This Is For</h2>
+<p>Graduate students deciding whether a topic is worth a thesis. Researchers preparing a grant application who want to know what is already covered. Industry teams scoping a technical investigation. Anyone who has had a promising idea and wants a fast, honest read on whether the ground has already been claimed.</p>
+
+<footer>
+  <p><a href="https://github.com/castilloencine/research-idea-review">research-idea-review</a> — literature review and multi-model review for a research idea, with a self-contained HTML report.</p>
+</footer>
+
+</div>
 </body>
 </html>
